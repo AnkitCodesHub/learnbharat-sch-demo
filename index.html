@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learn Bharat demo</title>
+<meta name="description" content="Interactive demo of the Learn Bharat app: school, student and teacher sign-in, branded welcome screen, test series and classes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--blue:#2348ff;--ink:#141a33;--mute:#4a5170;--line:#e2e5ef;--soft:#f1f3f9;--tint:#eef1ff;--coral:#ff6a3d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--blue);color:#fff;font:16px/1.5 'Plus Jakarta Sans',Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+.wrap{min-height:100%;display:flex;gap:64px;align-items:flex-start;justify-content:center;padding:40px max(4vw,16px)}
+.phone{width:390px;height:min(844px,calc(100dvh - 80px));min-height:640px;flex:none;border-radius:52px;background:#0b0f24;padding:10px;box-shadow:0 30px 60px rgba(5,10,50,.35);position:sticky;top:40px}
+.screen{width:100%;height:100%;border-radius:42px;overflow:hidden;background:#fff;color:var(--ink);position:relative}
+.scroll{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.side{flex:1;max-width:720px;display:flex;flex-direction:column;gap:22px;padding-top:8px}
+.side h1{margin:0 0 10px;font-size:clamp(32px,4vw,46px);line-height:1.05;font-weight:800}
+.side .lead{margin:0;font-size:17px;color:#e3e8ff;max-width:620px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.note{background:#fff;color:var(--ink);border-radius:24px;padding:26px 28px;display:flex;flex-direction:column;gap:14px}
+.note .k{font-size:13px;font-weight:700;color:#e2481a}
+.note h2{margin:0;font-size:26px;line-height:1.15;font-weight:800}
+.note ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:#2a3150}
+.api{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--soft);border-radius:12px;padding:10px 14px;color:#1b2a8a;overflow-wrap:anywhere}
+.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{background:rgba(255,255,255,.12);border-radius:20px;padding:18px 20px;font-size:14px;line-height:1.6;display:flex;flex-direction:column;gap:4px}
+.box h3{margin:0 0 4px;font-size:15px}
+.scr{min-height:100%;padding:20px 20px 28px;display:flex;flex-direction:column;gap:18px;animation:up .25s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.h2{margin:0 0 6px;font-size:26px;line-height:1.15;font-weight:800}
+.sub{margin:0;color:var(--mute)}
+.btn{display:block;width:100%;min-height:50px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+.btn2{display:block;width:100%;min-height:48px;border:1.5px solid #d5d9e6;border-radius:14px;background:#fff;color:var(--ink);font-weight:600;font-size:15px;cursor:pointer}
+.in{display:block;width:100%;min-height:50px;border:1.5px solid #d5d9e6;border-radius:14px;padding:0 14px;font-weight:500;font-size:16px;color:var(--ink);background:#fff}
+.lbl{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px}
+.back{width:44px;height:44px;border:0;background:var(--soft);border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+.err{color:#c4210d;font-size:14px;font-weight:600;margin:0}
+.card{border:1.5px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;text-align:left;color:var(--ink);width:100%}
+.av{width:44px;height:44px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{min-height:96px;border:1.5px solid var(--line);border-radius:18px;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--ink);padding:8px}
+.tile span:first-child{width:40px;height:40px;border-radius:12px;background:var(--tint);display:flex;align-items:center;justify-content:center}
+.tile b{font-size:13px;text-align:center;line-height:1.2}
+.stat{background:#f4f6fb;border-radius:14px;padding:12px}
+.stat b{display:block;font-size:24px}
+.stat span{font-size:13px;color:var(--mute)}
+.hero{color:#fff;padding:22px 20px 26px;border-radius:0 0 28px 28px}
+.ghost{min-height:44px;border:0;border-radius:12px;padding:0 12px;background:rgba(255,255,255,.18);color:#fff;font-weight:600;font-size:14px;cursor:pointer}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid #eef0f6;font-size:15px}
+.kv span{color:var(--mute)}.kv b{text-align:right}
+.info{background:var(--tint);border-radius:14px;padding:14px;font-size:14px;color:#1b2a8a}
+.warn{background:#fff4ec;border-radius:12px;padding:10px 12px;font-size:13px;color:#8a3510}
+.live{border-radius:18px;background:#fff4ec;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--coral);flex:none}
+.opt{min-height:52px;text-align:left;padding:12px 14px;border-radius:14px;font-weight:600;font-size:15px;cursor:pointer;color:var(--ink);border:1.5px solid var(--line);background:#fff;width:100%}
+.opt.on{border:2px solid var(--blue);background:var(--tint)}
+.bar{height:6px;border-radius:3px;background:#eef0f6}.bar i{display:block;height:100%;border-radius:3px;background:var(--blue)}
+.pill{min-height:44px;padding:0 16px;border-radius:12px;font-weight:600;font-size:15px;cursor:pointer;border:1.5px solid #d5d9e6;background:#fff;color:var(--ink)}
+.pill.on{border:2px solid var(--blue);background:var(--tint);color:#1b2a8a}
+.sw{width:44px;height:44px;border-radius:50%;cursor:pointer;border:3px solid #fff;box-shadow:0 0 0 1px #d5d9e6}
+.toast{position:absolute;left:16px;right:16px;bottom:24px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;text-align:center;z-index:5}
+.restart{align-self:flex-start;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#fff;color:var(--blue);font-weight:700;font-size:15px;cursor:pointer;margin-top:6px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.scr{animation:none}}
+@media (max-width:860px){
+  .wrap{display:block;padding:0}
+  .phone{width:100%;height:100dvh;border-radius:0;padding:0;box-shadow:none;position:relative;top:0}
+  .screen{border-radius:0}
+  .scr{padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(28px,env(safe-area-inset-bottom))}
+  .side{padding:32px 16px 48px;max-width:none}
+  .boxes{grid-template-columns:minmax(0,1fr)}
+  .note{padding:22px 20px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="phone"><div class="screen"><div class="scroll" id="app" aria-live="polite"></div><div id="toast"></div></div></div>
+  <div class="side">
+    <div>
+      <h1>Learn Bharat, live demo</h1>
+      <p class="lead">Tap through the app. Create a school, upload its roster, then join it as a student or a teacher. This panel explains what the backend does at each step.</p>
+    </div>
+    <div class="chips" id="journey"></div>
+    <div class="note" id="note"></div>
+    <div class="boxes">
+      <div class="box">
+        <h3>Sample data in this demo</h3>
+        <div>Anantya Public School · code <b>LB-7K4Q2</b></div>
+        <div>Student phones: <b>90000 00001</b> (two siblings), <b>90000 00002</b></div>
+        <div>Teacher phone: <b>90000 00009</b></div>
+        <div>OTP for every number: <b>123456</b></div>
+      </div>
+      <div class="box">
+        <h3>Not in this demo</h3>
+        <div>No real SMS, server or video. Everything runs in your browser with sample data and resets when you reload.</div>
+        <button type="button" class="restart" data-a="restart">Restart demo</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const SEED = [
+  { name: 'Anantya Public School', city: 'Patna', board: 'CBSE', code: 'LB-7K4Q2', color: '#0e7c66', logo: '',
+    students: [
+      { name: 'Aarav Sharma', cls: '10', sec: 'B', roll: '23', phone: '9000000001', parent: 'Rakesh Sharma', dob: '12 Apr 2011' },
+      { name: 'Ishita Sharma', cls: '7', sec: 'A', roll: '11', phone: '9000000001', parent: 'Rakesh Sharma', dob: '3 Sep 2014' },
+      { name: 'Riya Verma', cls: '10', sec: 'B', roll: '24', phone: '9000000002', parent: 'Sunita Verma', dob: '21 Jan 2011' }
+    ],
+    teachers: [{ name: 'Kavya Iyer', phone: '9000000009', subject: 'Physics', classes: ['10 B', '9 A'] }] },
+  { name: 'Sunrise Convent School', city: 'Lucknow', board: 'ICSE', code: 'LB-3M8P1', color: '#b4400f', logo: '',
+    students: [{ name: 'Zoya Khan', cls: '9', sec: 'A', roll: '8', phone: '9000000003', parent: 'Imran Khan', dob: '5 Jun 2012' }],
+    teachers: [] }
+];
+const NEW_STUDENTS = [
+  { name: 'Kabir Singh', cls: '8', sec: 'A', roll: '5', phone: '9000000021', parent: 'Harpreet Singh', dob: '9 Feb 2013' },
+  { name: 'Meera Nair', cls: '8', sec: 'A', roll: '6', phone: '9000000022', parent: 'Anil Nair', dob: '17 Jul 2013' },
+  { name: 'Dev Patel', cls: '9', sec: 'C', roll: '14', phone: '9000000023', parent: 'Nisha Patel', dob: '30 Nov 2012' }
+];
+const NEW_TEACHER = { name: 'Rohan Gupta', phone: '9000000029', subject: 'Mathematics', classes: ['8 A', '9 C'] };
+const TESTS = [
+  { id: 'phy', tag: 'Physics', tagColor: '#2348ff', title: 'Light: chapter test', meta: '3 questions · 6 minutes · +4 / −1', open: true, qs: [
+    { text: 'The image formed by a plane mirror is:', opts: ['Real and inverted', 'Virtual and erect', 'Real and erect', 'Virtual and inverted'], a: 1 },
+    { text: 'A concave mirror has a radius of curvature of 30 cm. Its focal length is:', opts: ['60 cm', '30 cm', '15 cm', '7.5 cm'], a: 2 },
+    { text: 'Which lens is used to correct myopia?', opts: ['Convex', 'Concave', 'Cylindrical', 'Bifocal'], a: 1 }
+  ] },
+  { id: 'chem', tag: 'Chemistry', tagColor: '#b4400f', title: 'Acids, bases and salts', meta: '3 questions · 6 minutes · +4 / −1', open: true, qs: [
+    { text: 'The pH of a neutral solution at 25 °C is:', opts: ['0', '7', '14', '1'], a: 1 },
+    { text: 'Which gas is released when zinc reacts with dilute HCl?', opts: ['Oxygen', 'Hydrogen', 'Chlorine', 'Carbon dioxide'], a: 1 },
+    { text: 'Baking soda is chemically:', opts: ['Na₂CO₃', 'NaHCO₃', 'NaCl', 'CaCO₃'], a: 1 }
+  ] },
+  { id: 'mock', tag: 'Full mock', tagColor: '#4a5170', title: 'Term 1 mock test', meta: 'Opens Saturday, 10:00 AM · 80 questions', open: false, qs: [] }
+];
+const NOTES = {
+  role: ['One app, three doors', ['The first screen offers three sign-in paths. The choice only picks the flow; the backend decides what each account may do.', 'All three use the same API and database. Every school record carries a school_id, so one school never sees another school’s data.'], ''],
+  scAuth: ['School admin signs in with OTP', ['The SMS provider sends a 6-digit OTP. It expires in 5 minutes.', 'OTP requests are rate-limited per number and per IP address.', 'On success the backend creates a session. No password is stored.'], 'POST /auth/otp/send  ·  POST /auth/otp/verify'],
+  scSetup: ['School profile and branding', ['The logo goes to cloud storage through a signed upload URL. The server checks type and size (PNG, JPG or WebP, up to 2 MB).', 'Logo and brand colour drive the welcome screen that students and teachers see.', 'In production the school stays pending until a platform admin approves it.'], 'POST /schools  ·  POST /media/upload-url'],
+  scCode: ['The platform generates the school code', ['A short unique code is created and stored with a unique index.', 'The code identifies the school. It is not a password: phone OTP plus the roster match is the real check.'], 'POST /schools → { code }'],
+  scDash: ['Roster upload decides who can join', ['The school uploads a CSV: name, class, section, roll number, student phone, parent phone.', 'A background job validates every row. Bad rows come back with a reason and are not imported.', 'Only phone numbers on this roster can join the school.'], 'POST /schools/:id/roster-imports'],
+  jSearch: ['Find the school', ['Search covers approved schools only, by name and city.', 'Results show name, city and logo so people pick the right school.'], 'GET /schools/search?q='],
+  jCode: ['Confirm with the school code', ['The code must belong to the selected school.', 'Wrong attempts are counted and rate-limited to stop guessing.'], 'POST /join/check-code'],
+  jPhone: ['Phone number is the key', ['The number is used to find this person in the school’s roster.', 'An OTP proves the person owns the number.'], 'POST /auth/otp/send'],
+  jOtp: ['Verify, then match against the roster', ['The server verifies the OTP.', 'It looks up the school and phone in the roster. One match links the profile. Several (siblings sharing a parent phone) show a picker. None stops here.', 'No account is created for a number that is not on the roster.'], 'POST /auth/otp/verify  ·  POST /join/match'],
+  nomatch: ['Not on the roster', ['The person is asked to contact the school office.', 'Once the school adds the number, the same steps work.'], ''],
+  pick: ['Siblings on one phone', ['A parent’s phone can belong to several children in the same school.', 'Each child is a separate profile; switching later needs no new OTP.'], ''],
+  confirm: ['Details come from the school', ['Class, section and roll number are filled in from the roster. The student does not type them.', 'A correction goes to the school office as a request instead of changing the record directly.'], 'POST /roster/correction-requests'],
+  welcome: ['Branded welcome', ['The app themes itself with the school’s logo and colour, loaded with the session.', 'From here on every screen and every API call is limited to this school.'], 'GET /me  →  { school, profile }'],
+  home: ['Student home', ['One call returns the home feed: next live class, pending tests, school notices.', 'Only content published for this school and class comes back.'], 'GET /me/home'],
+  tests: ['Test series', ['Tests are assigned per class. Questions come from a shared question bank, so one question can appear in many tests.', 'Correct answers are never sent to the app before the student submits.'], 'GET /tests?class=10-B'],
+  test: ['Taking a test', ['Each answer is saved on the server as the student moves on, so a dropped connection loses nothing.', 'The timer is enforced by the server, and the test submits itself at the deadline.'], 'PUT /attempts/:id/answers'],
+  result: ['Scored on the backend', ['The server marks the attempt: +4 for correct, −1 for wrong, 0 for skipped.', 'The app only shows the result. It never calculates marks itself.'], 'POST /attempts/:id/submit'],
+  classes: ['Classes and video', ['Videos stream from a video provider (HLS) through short-lived signed links, never from the app database.', 'Watch progress is saved so students resume where they stopped.'], 'GET /lectures  ·  PUT /lectures/:id/progress'],
+  tHome: ['Teacher home', ['Teachers see only the classes their school assigned to them.', 'Tests and lectures they create are reviewed before students see them.'], 'GET /me/home']
+};
+const JOURNEYS = {
+  school: ['School journey', ['Sign in', 'Profile', 'Code', 'Dashboard'], { scAuth: 0, scSetup: 1, scCode: 2, scDash: 3 }],
+  student: ['Student journey', ['Find school', 'Code', 'OTP', 'Confirm', 'Welcome', 'Home'], { jSearch: 0, jCode: 1, jPhone: 2, jOtp: 2, nomatch: 2, pick: 3, confirm: 3, welcome: 4, home: 5, tests: 5, test: 5, result: 5, classes: 5 }],
+  teacher: ['Teacher journey', ['Find school', 'Code', 'OTP', 'Welcome', 'Home'], { jSearch: 0, jCode: 1, jPhone: 2, jOtp: 2, nomatch: 2, welcome: 3, tHome: 4 }]
+};
+const IC = {
+  cap: 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5',
+  school: 'M3 21h18M5 21V9l7-5 7 5v12M10 21v-5h4v5',
+  student: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+  teacher: 'M3 4h18v12H3zM8 20h8M12 16v4M7 9h6',
+  test: 'M9 4h6v3H9zM7 5H5v16h14V5h-2M9 13l2 2 4-4',
+  video: 'M3 6h13v12H3zM16 10l5-3v10l-5-3',
+  book: 'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12',
+  chart: 'M4 20V11M10 20V5M16 20v-6M2 20h20',
+  chat: 'M4 5h16v11H9l-5 4z',
+  file: 'M6 3h9l4 4v14H6zM14 3v5h5',
+  upload: 'M12 16V4M7 9l5-5 5 5M5 20h14',
+  cal: 'M4 6h16v14H4zM4 10h16M9 3v4M15 3v4',
+  pen: 'M4 20h4L19 9l-4-4L4 16z',
+  mega: 'M4 10v4h3l6 4V6l-6 4zM17 9a4 4 0 0 1 0 6',
+  list: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',
+  back: 'M15 5l-7 7 7 7', chev: 'M9 5l7 7-7 7', ok: 'M5 12l5 5 9-10', bang: 'M12 7v6M12 17h.01'
+};
+const COLORS = [['Teal', '#0e7c66'], ['Blue', '#1d4ed8'], ['Rust', '#b4400f'], ['Plum', '#7a2a8f'], ['Crimson', '#b0123a']];
+const BOARDS = ['CBSE', 'ICSE', 'State board'];
+const LECTURES = [
+  ['Reflection of light', 'Kavya Iyer · 42 min · watched', 100],
+  ['Spherical mirrors', 'Kavya Iyer · 38 min · resume at 22:40', 60],
+  ['Refraction and lenses', 'Kavya Iyer · 45 min', 0]
+];
+
+const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = (d, color, size, w) => `<svg width="${size || 22}" height="${size || 22}" viewBox="0 0 24 24" fill="none" stroke="${color || 'currentColor'}" stroke-width="${w || 2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const initials = (n) => (n || '').split(/\s+/).filter((w) => w && !/^(of|the)$/i.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || 'S';
+const digits = (v) => (v || '').replace(/\D/g, '');
+const fmt = (p) => p.length === 10 ? p.slice(0, 5) + ' ' + p.slice(5) : p;
+const mask = (p) => p.slice(0, 2) + '•••••' + p.slice(7);
+const fresh = () => ({ screen: 'role', role: '', schools: JSON.parse(JSON.stringify(SEED)), sel: 0, own: -1, q: '', code: '', phone: '', otp: '', err: '',
+  matches: [], me: null, corr: false, scPhone: '', scOtpSent: false, scOtp: '', scName: '', scCity: '', scBoard: 'CBSE', scColor: '#0e7c66', scLogo: '',
+  imported: false, test: 'phy', qi: 0, answers: [], result: null });
+
+let s = fresh();
+const app = document.getElementById('app');
+const toastEl = document.getElementById('toast');
+let toastTimer = 0, lastScreen = '';
+
+const sel = () => s.schools[s.sel];
+const own = () => s.schools[s.own];
+const logo = (sc, size, radius, inverse) => sc.logo
+  ? `<span class="av" style="width:${size}px;height:${size}px;border-radius:${radius}px;background:#fff"><img src="${esc(sc.logo)}" alt=""></span>`
+  : `<span class="av" style="width:${size}px;height:${size}px;border-radius:${radius}px;font-size:${Math.round(size / 2.8)}px;${inverse ? 'background:#fff;color:' + esc(sc.color) : 'background:' + esc(sc.color)}">${esc(initials(sc.name))}</span>`;
+const backBtn = (a) => `<button type="button" class="back" aria-label="Back" data-a="${a}">${icon(IC.back, 'currentColor', 20, 2.2)}</button>`;
+const errHtml = () => s.err ? `<p class="err" role="alert">${esc(s.err)}</p>` : '';
+const field = (id, label, ph, extra) => `<div><label class="lbl" for="${id}">${label}</label><input id="${id}" class="in" data-f="${id}" placeholder="${ph}" value="${esc(s[id])}" ${extra || ''}></div>`;
+const meLine = (m) => m.kind === 'teacher' ? m.subject + ' teacher' : `Class ${m.cls} ${m.sec} · Roll ${m.roll}`;
+const roleName = () => s.role === 'teacher' ? 'teacher' : 'student';
+
+const V = {
+  role: () => `<div class="scr" style="padding-top:44px">
+    <div style="display:flex;align-items:center;gap:10px"><span class="av" style="width:40px;height:40px;background:var(--blue)">${icon(IC.cap, '#fff', 22, 2.2)}</span><span style="font-size:20px;font-weight:800">Learn Bharat</span></div>
+    <div><h1 style="margin:18px 0 8px;font-size:32px;line-height:1.08;font-weight:800">Your school, your classes, your tests.</h1><p class="sub">Choose how you want to sign in.</p></div>
+    <div style="display:flex;flex-direction:column;gap:12px">${[
+      ['school', 'School', 'Set up your school and roster', '#e6f7ef', '#0a7a48'],
+      ['student', 'Student', 'Join your school and start learning', '#eef1ff', '#2348ff'],
+      ['teacher', 'Teacher', 'Teach your classes, build tests', '#fff0e8', '#c4430f']
+    ].map((r) => `<button type="button" class="row" style="padding:16px;border-radius:18px" data-a="pickRole" data-v="${r[0]}">
+      <span class="av" style="width:48px;height:48px;border-radius:14px;background:${r[3]}">${icon(IC[r[0]], r[4], 24)}</span>
+      <span style="flex:1"><b style="display:block;font-size:17px">${r[1]}</b><span style="font-size:14px;color:var(--mute)">${r[2]}</span></span>${icon(IC.chev, '#8a90a8', 20)}</button>`).join('')}</div>
+    <p style="margin:auto 0 0;font-size:13px;color:#6b7290;text-align:center">One app for Android, iOS and the web.</p></div>`,
+
+  scAuth: () => `<div class="scr">${backBtn('toRole')}
+    <div><h2 class="h2">Register your school</h2><p class="sub">Sign in with the school office’s mobile number.</p></div>
+    ${field('scPhone', 'Mobile number', '10-digit number', 'inputmode="numeric" autocomplete="tel"')}
+    ${s.scOtpSent ? field('scOtp', 'OTP sent to your phone', '6-digit OTP', 'inputmode="numeric" autocomplete="one-time-code"') : ''}
+    ${errHtml()}<button type="button" class="btn" data-a="scAuthNext">${s.scOtpSent ? 'Verify and continue' : 'Send OTP'}</button></div>`,
+
+  scSetup: () => `<div class="scr">
+    <div><h2 class="h2">School profile</h2><p class="sub">This is what your students and teachers will see.</p></div>
+    <div style="display:flex;align-items:center;gap:14px">${logo({ name: s.scName, color: s.scColor, logo: s.scLogo }, 72, 20)}
+      <label for="logoFile" style="flex:1;min-height:48px;border:1.5px dashed #b8bfd6;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;color:var(--blue);cursor:pointer">Upload logo (PNG, JPG)</label>
+      <input id="logoFile" class="sr" type="file" accept="image/png,image/jpeg,image/webp"></div>
+    ${field('scName', 'School name', 'e.g. Green Valley School', 'autocomplete="organization"')}
+    ${field('scCity', 'City', 'e.g. Patna', 'autocomplete="address-level2"')}
+    <div><span class="lbl">Board</span><div style="display:flex;gap:8px;flex-wrap:wrap">${BOARDS.map((b) => `<button type="button" class="pill${s.scBoard === b ? ' on' : ''}" data-a="board" data-v="${b}" aria-pressed="${s.scBoard === b}">${b}</button>`).join('')}</div></div>
+    <div><span class="lbl">Brand colour</span><div style="display:flex;gap:10px">${COLORS.map((c) => `<button type="button" class="sw" aria-label="${c[0]}" aria-pressed="${s.scColor === c[1]}" data-a="color" data-v="${c[1]}" style="background:${c[1]};${s.scColor === c[1] ? 'box-shadow:0 0 0 3px ' + c[1] : ''}"></button>`).join('')}</div></div>
+    ${errHtml()}<button type="button" class="btn" data-a="createSchool">Create school</button></div>`,
+
+  scCode: () => `<div class="scr" style="justify-content:center;align-items:center;text-align:center">
+    <span class="av" style="width:64px;height:64px;border-radius:50%;background:#e6f7ef">${icon(IC.ok, '#0a8a52', 32, 2.5)}</span>
+    <h2 class="h2" style="margin:0">${esc(own().name)} is ready</h2><p class="sub">Your school code</p>
+    <div style="font-size:40px;font-weight:800;letter-spacing:.04em;padding:16px 24px;border-radius:18px;background:var(--soft)">${esc(own().code)}</div>
+    <p class="sub" style="max-width:280px">Share this code with your students and teachers. They also need a phone number that is on your roster.</p>
+    <button type="button" class="btn" data-a="go" data-v="scDash" style="margin-top:8px">Go to dashboard</button></div>`,
+
+  scDash: () => {
+    const o = own();
+    const classes = new Set(o.students.map((p) => p.cls + p.sec)).size;
+    return `<div><div class="hero" style="background:${esc(o.color)};border-radius:0;display:flex;align-items:center;gap:12px;padding-top:max(24px,env(safe-area-inset-top))">${logo(o, 48, 14, true)}
+      <div style="flex:1"><div style="font-weight:800;font-size:17px">${esc(o.name)}</div><div style="font-size:13px;opacity:.9">Code ${esc(o.code)} · ${esc(o.board)}</div></div>
+      <button type="button" class="ghost" data-a="toRole">Log out</button></div>
+    <div class="scr" style="padding-top:18px">
+      <div class="grid3">${[[o.students.length, 'Students'], [o.teachers.length, 'Teachers'], [classes, 'Classes']].map((t) => `<div class="stat"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}</div>
+      <div class="card"><b style="font-size:16px">Student roster</b>
+        ${o.students.length ? o.students.map((p) => `<div style="display:flex;justify-content:space-between;gap:8px;font-size:14px;border-bottom:1px solid #eef0f6;padding-bottom:8px"><b style="font-weight:600">${esc(p.name)}</b><span style="color:var(--mute);text-align:right">${esc(p.cls)} ${esc(p.sec)} · Roll ${esc(p.roll)} · ${mask(p.phone)}</span></div>`).join('')
+          : `<p style="margin:0;font-size:14px;color:var(--mute)">Upload a CSV with name, class, section, roll number, student phone and parent phone. Only phones on this list can join.</p><button type="button" class="btn" data-a="importRoster">Upload sample roster (CSV)</button>`}
+        ${s.imported ? `<div class="warn"><b style="display:block;margin-bottom:4px">2 rows not imported</b><div>Row 5 · Ananya Rao: phone number has 9 digits</div><div>Row 7 · roll number 6 repeats in class 8 A</div></div>` : ''}</div>
+      <div class="card"><b style="font-size:16px">Teachers</b>
+        ${o.teachers.length ? o.teachers.map((p) => `<div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><b style="font-weight:600">${esc(p.name)}</b><span style="color:var(--mute)">${esc(p.subject)} · ${mask(p.phone)}</span></div>`).join('')
+          : `<button type="button" class="btn2" data-a="addTeacher">Add sample teacher</button>`}</div>
+      ${s.imported ? `<div class="info"><b>Try it:</b> log out, choose Student, find ${esc(o.name)}, enter ${esc(o.code)}, then phone 90000 00021 and OTP 123456.${o.teachers.length ? ' Teacher phone: 90000 00029.' : ''}</div>` : ''}
+    </div></div>`;
+  },
+
+  jSearch: () => {
+    const q = s.q.trim().toLowerCase();
+    const list = s.schools.map((x, i) => ({ x, i })).filter(({ x }) => !q || x.name.toLowerCase().includes(q) || x.city.toLowerCase().includes(q));
+    return `<div class="scr">${backBtn('toRole')}
+      <div><h2 class="h2">Find your school</h2><p class="sub">Signing in as ${roleName()}.</p></div>
+      ${field('q', 'School name or city', 'Search', 'autocomplete="off" data-live="1"')}
+      <div id="results" style="display:flex;flex-direction:column;gap:10px">${list.map(({ x, i }) => `<button type="button" class="row" data-a="pickSchool" data-v="${i}">${logo(x, 44, 12)}<span><b style="display:block">${esc(x.name)}</b><span style="font-size:13px;color:var(--mute)">${esc(x.city)} · ${esc(x.board)}</span></span></button>`).join('')
+        || '<p class="sub" style="font-size:14px">No school matches that search.</p>'}</div></div>`;
+  },
+
+  jCode: () => `<div class="scr">${backBtn('toSearch')}
+    <div style="display:flex;align-items:center;gap:12px">${logo(sel(), 52, 14)}<div><b style="font-size:17px">${esc(sel().name)}</b><div style="font-size:13px;color:var(--mute)">${esc(sel().city)}</div></div></div>
+    <div><h2 class="h2" style="font-size:24px">Enter school code</h2><p class="sub">Your school office shares this code.</p></div>
+    ${field('code', 'School code', 'LB-XXXXX', 'autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.06em"')}
+    ${errHtml()}<button type="button" class="btn" data-a="checkCode">Continue</button></div>`,
+
+  jPhone: () => `<div class="scr">${backBtn('toCode')}
+    <div><h2 class="h2">Your mobile number</h2><p class="sub">Use the number your school has on record.</p></div>
+    ${field('phone', 'Mobile number', '10-digit number', 'inputmode="numeric" autocomplete="tel"')}
+    ${errHtml()}<button type="button" class="btn" data-a="sendOtp">Send OTP</button></div>`,
+
+  jOtp: () => `<div class="scr">${backBtn('toPhone')}
+    <div><h2 class="h2">Enter OTP</h2><p class="sub">Sent to +91 ${esc(fmt(digits(s.phone)))}</p></div>
+    ${field('otp', '6-digit OTP', '123456', 'inputmode="numeric" autocomplete="one-time-code" style="font-size:22px;letter-spacing:.3em"')}
+    ${errHtml()}<button type="button" class="btn" data-a="verifyOtp">Verify</button></div>`,
+
+  nomatch: () => `<div class="scr" style="justify-content:center;align-items:center;text-align:center">
+    <span class="av" style="width:64px;height:64px;border-radius:50%;background:#fff0eb">${icon(IC.bang, '#c4210d', 30, 2.4)}</span>
+    <h2 class="h2" style="margin:0;font-size:24px">We couldn’t find you</h2>
+    <p class="sub" style="max-width:290px">+91 ${esc(fmt(digits(s.phone)))} is not on the ${roleName()} list of ${esc(sel().name)}. Please contact your school office to add your number.</p>
+    <button type="button" class="btn2" data-a="toPhone" style="margin-top:8px">Try another number</button></div>`,
+
+  pick: () => `<div class="scr">
+    <div><h2 class="h2">Who is learning today?</h2><p class="sub">This number is linked to ${s.matches.length} students at ${esc(sel().name)}.</p></div>
+    ${s.matches.map((m, i) => `<button type="button" class="row" style="padding:14px" data-a="pickMatch" data-v="${i}"><span class="av" style="border-radius:50%;background:var(--tint);color:var(--blue)">${esc(initials(m.name))}</span><span><b style="display:block">${esc(m.name)}</b><span style="font-size:13px;color:var(--mute)">Class ${esc(m.cls)} ${esc(m.sec)} · Roll ${esc(m.roll)}</span></span></button>`).join('')}</div>`,
+
+  confirm: () => {
+    const m = s.me;
+    return `<div class="scr">
+      <div><h2 class="h2">Are these your details?</h2><p class="sub">Your school added these. You don’t need to type them.</p></div>
+      <div style="border:1.5px solid var(--line);border-radius:18px;overflow:hidden">${[['Name', m.name], ['School', sel().name], ['Class', m.cls + ' ' + m.sec], ['Roll number', m.roll], ['Date of birth', m.dob], ['Parent', m.parent]]
+        .map((r) => `<div class="kv"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('')}</div>
+      <button type="button" class="btn" data-a="go" data-v="welcome">Yes, continue</button>
+      ${s.corr ? '<p class="info" style="margin:0">Correction request sent to the school office. You can keep using the app meanwhile.</p>' : '<button type="button" class="btn2" data-a="corr">Something is wrong</button>'}</div>`;
+  },
+
+  welcome: () => `<div style="min-height:100%;background:${esc(sel().color)};color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;gap:16px;animation:up .3s ease-out">
+    ${logo(sel(), 112, 32, true)}
+    <p style="margin:12px 0 0;font-size:16px;opacity:.9">Welcome to</p>
+    <h2 style="margin:0;font-size:32px;line-height:1.08;font-weight:800">${esc(sel().name)}</h2>
+    <p style="margin:0;font-size:18px;font-weight:600">${esc(s.me.name)}</p>
+    <p style="margin:0;font-size:15px;opacity:.9">${esc(meLine(s.me))}</p>
+    <button type="button" data-a="toHome" style="margin-top:20px;min-height:52px;padding:0 36px;border:0;border-radius:16px;background:#fff;color:${esc(sel().color)};font-weight:800;font-size:16px;cursor:pointer">Let’s start</button>
+    <p style="margin:24px 0 0;font-size:13px;opacity:.85">Powered by Learn Bharat</p></div>`,
+
+  home: () => homeShell(`
+    <div class="live"><span class="dot"></span><div style="flex:1"><b style="font-size:15px">Live today, 5:00 PM</b><div style="font-size:13px;color:#6b4a3a">Physics · Human eye and the colourful world</div></div></div>
+    <div class="grid3">${[['Test series', IC.test, 'go:tests'], ['Classes', IC.video, 'go:classes'], ['Practice papers', IC.book, 'soon'], ['Performance', IC.chart, 'soon'], ['Study material', IC.file, 'soon'], ['Ask a doubt', IC.chat, 'soon']].map(tile).join('')}</div>
+    <div class="card" style="gap:0;padding:14px 16px"><b style="font-size:15px;margin-bottom:6px">From your school</b>
+      ${[['Term 1 mock test', 'Saturday, 10:00 AM'], ['Parent–teacher meeting', 'Friday, 2:00 PM']].map(listRow).join('')}</div>`),
+
+  tHome: () => homeShell(`
+    <div><b style="display:block;font-size:15px;margin-bottom:8px">Your classes</b><div style="display:flex;gap:8px;flex-wrap:wrap">${s.me.classes.map((c) => `<span style="padding:8px 14px;border-radius:12px;background:var(--tint);color:#1b2a8a;font-weight:700;font-size:14px">Class ${esc(c)}</span>`).join('')}</div></div>
+    <div class="grid3">${[['Test maker', IC.test], ['Upload questions', IC.upload], ['Schedule class', IC.cal], ['Assign homework', IC.pen], ['Announce', IC.mega], ['Class list', IC.list]].map((t) => tile([t[0], t[1], 'soon'])).join('')}</div>
+    <div class="card" style="gap:0;padding:14px 16px"><b style="font-size:15px;margin-bottom:6px">Today</b>
+      ${s.me.classes.map((c, i) => [c + ' · ' + s.me.subject, i ? '11:20 AM, lab' : '9:40 AM, room 12']).concat([['Live class for ' + s.me.classes[0], '5:00 PM']]).map(listRow).join('')}</div>`),
+
+  tests: () => `<div class="scr">${backBtn('toHome')}
+    <div><h2 class="h2">Test series</h2><p class="sub">Assigned to Class ${esc(s.me.cls)}-${esc(s.me.sec)}</p></div>
+    ${TESTS.map((t) => `<div class="card"><div><div style="font-size:13px;font-weight:700;color:${t.tagColor}">${t.tag}</div><b style="font-size:16px">${t.title}</b><div style="font-size:13px;color:var(--mute)">${t.meta}</div></div>
+      ${t.open ? `<button type="button" class="btn" style="min-height:44px" data-a="startTest" data-v="${t.id}">Start test</button>` : ''}</div>`).join('')}</div>`,
+
+  test: () => {
+    const T = TESTS.find((t) => t.id === s.test), q = T.qs[s.qi], last = s.qi === T.qs.length - 1;
+    return `<div class="scr">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b style="color:var(--mute);font-size:14px">Question ${s.qi + 1} of ${T.qs.length}</b><span style="font-size:13px;font-weight:700;background:var(--soft);border-radius:10px;padding:6px 10px">+4 / −1</span></div>
+      <div class="bar"><i style="width:${Math.round((s.qi + 1) / T.qs.length * 100)}%"></i></div>
+      <h2 style="margin:6px 0 0;font-size:20px;line-height:1.3;font-weight:700">${q.text}</h2>
+      <div style="display:flex;flex-direction:column;gap:10px">${q.opts.map((o, i) => `<button type="button" class="opt${s.answers[s.qi] === i ? ' on' : ''}" aria-pressed="${s.answers[s.qi] === i}" data-a="answer" data-v="${i}">${o}</button>`).join('')}</div>
+      <div style="display:flex;gap:10px;margin-top:auto">${s.qi > 0 ? '<button type="button" class="btn2" data-a="prevQ">Previous</button>' : ''}<button type="button" class="btn" data-a="${last ? 'submit' : 'nextQ'}">${last ? 'Submit test' : 'Next'}</button></div></div>`;
+  },
+
+  result: () => {
+    const r = s.result;
+    return `<div class="scr">
+      <div style="text-align:center;padding:8px 0"><div style="font-size:14px;color:var(--mute);font-weight:600">${r.title}</div><div style="font-size:52px;font-weight:800;line-height:1.1">${r.score}<span style="font-size:22px;color:#6b7290"> / ${r.max}</span></div><div style="font-size:14px;color:var(--mute)">Accuracy ${r.acc}</div></div>
+      <div class="grid3">${r.stats.map((t) => `<div style="border-radius:14px;padding:12px;text-align:center;background:${t[2]}"><b style="display:block;font-size:22px">${t[0]}</b><span style="font-size:13px">${t[1]}</span></div>`).join('')}</div>
+      <b style="font-size:16px">Solutions</b>
+      ${r.rows.map((x) => `<div class="card" style="gap:4px;padding:12px 14px;font-size:14px"><div style="display:flex;justify-content:space-between"><b>Q${x.n}</b><b style="color:${x.c}">${x.mark}</b></div><div>${x.q}</div><div style="color:var(--mute)">Your answer: ${x.yours}</div><div style="color:#0a7a48;font-weight:600">Correct: ${x.right}</div></div>`).join('')}
+      <button type="button" class="btn2" data-a="go" data-v="tests">Back to tests</button></div>`;
+  },
+
+  classes: () => `<div class="scr">${backBtn('toHome')}
+    <div><h2 class="h2">Classes</h2><p class="sub">Physics · Light: reflection and refraction</p></div>
+    <div class="live" style="display:block"><div style="font-size:13px;font-weight:700;color:#b4400f">Live today, 5:00 PM</div><b>Human eye and the colourful world</b><div style="font-size:13px;color:#6b4a3a">Kavya Iyer</div></div>
+    ${LECTURES.map((l) => `<button type="button" class="row" data-a="play"><span class="av" style="width:72px;height:52px;background:var(--ink)"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      <span style="flex:1"><b style="display:block;font-size:15px">${l[0]}</b><span style="font-size:13px;color:var(--mute)">${l[1]}</span><span class="bar" style="display:block;height:5px;margin-top:6px"><i style="width:${l[2]}%"></i></span></span></button>`).join('')}</div>`
+};
+
+function tile(t) {
+  const [label, d, act] = t;
+  const a = act === 'soon' ? `data-a="soon" data-v="${label}"` : `data-a="go" data-v="${act.split(':')[1]}"`;
+  return `<button type="button" class="tile" ${a}><span>${icon(d, '#2348ff')}</span><b>${label}</b></button>`;
+}
+function listRow(r) { return `<div style="font-size:14px;padding:6px 0;border-top:1px solid #eef0f6"><b>${esc(r[0])}</b><span style="color:var(--mute)"> · ${esc(r[1])}</span></div>`; }
+function homeShell(body) {
+  const sc = sel();
+  return `<div><div class="hero" style="background:${esc(sc.color)};padding-top:max(22px,env(safe-area-inset-top))">
+    <div style="display:flex;align-items:center;gap:10px">${logo(sc, 36, 10, true)}<span style="flex:1;font-weight:700;font-size:14px">${esc(sc.name)}</span><button type="button" class="ghost" data-a="toRole">Log out</button></div>
+    <h2 style="margin:16px 0 2px;font-size:26px;font-weight:800">Hi, ${esc(s.me.name.split(' ')[0])}</h2><p style="margin:0;opacity:.92;font-size:15px">${esc(meLine(s.me))}</p></div>
+    <div class="scr" style="padding-top:18px">${body}</div></div>`;
+}
+
+function renderSide() {
+  const jr = JOURNEYS[s.role];
+  const step = jr ? jr[2][s.screen] : undefined;
+  document.getElementById('journey').innerHTML = jr
+    ? `<b style="font-size:14px;margin-right:4px">${jr[0]}</b>` + jr[1].map((l, i) => `<span class="chip" style="${step === undefined ? 'background:rgba(255,255,255,.14);color:#fff' : i < step ? 'background:rgba(255,255,255,.28);color:#fff' : i === step ? 'background:#fff;color:#2348ff' : 'background:rgba(255,255,255,.1);color:#d4dbff'}">${l}</span>`).join('')
+    : `<b style="font-size:14px;margin-right:4px">Start here</b><span class="chip" style="background:#fff;color:#2348ff">Pick a role in the app</span>`;
+  const N = NOTES[s.screen] || NOTES.role;
+  document.getElementById('note').innerHTML = `<div class="k">Behind this screen</div><h2>${N[0]}</h2><ol>${N[1].map((t) => `<li>${t}</li>`).join('')}</ol>${N[2] ? `<div class="api">${N[2]}</div>` : ''}`;
+}
+
+function render() {
+  app.innerHTML = V[s.screen]();
+  if (s.screen !== lastScreen) { app.scrollTop = 0; lastScreen = s.screen; }
+  renderSide();
+  const logoInput = document.getElementById('logoFile');
+  if (logoInput) logoInput.addEventListener('change', onLogo);
+}
+function set(patch) { Object.assign(s, { err: '' }, patch); render(); }
+function fail(msg) { s.err = msg; render(); const f = app.querySelector('.in'); if (f) f.focus(); }
+function toast(msg) {
+  toastEl.innerHTML = `<div class="toast" role="status">${esc(msg)}</div>`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toastEl.innerHTML = ''; }, 2600);
+}
+function onLogo(e) {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  if (!/^image\/(png|jpeg|webp)$/.test(f.type)) return fail('Use a PNG, JPG or WebP image.');
+  if (f.size > 2 * 1024 * 1024) return fail('The logo must be 2 MB or smaller.');
+  const r = new FileReader();
+  r.onload = () => set({ scLogo: String(r.result) });
+  r.readAsDataURL(f);
+}
+
+const A = {
+  restart: () => { s = fresh(); lastScreen = ''; toastEl.innerHTML = ''; render(); },
+  toRole: () => set({ screen: 'role', role: '' }),
+  go: (v) => set({ screen: v }),
+  pickRole: (v) => set({ role: v, screen: v === 'school' ? 'scAuth' : 'jSearch', q: '', code: '', phone: '', otp: '', corr: false, scPhone: '', scOtp: '', scOtpSent: false }),
+  scAuthNext: () => {
+    if (digits(s.scPhone).length !== 10) return fail('Enter a 10-digit mobile number.');
+    if (!s.scOtpSent) return set({ scOtpSent: true });
+    if (s.scOtp.trim() !== '123456') return fail('Incorrect OTP. In this demo the OTP is 123456.');
+    set({ screen: 'scSetup', scName: '', scCity: '', scLogo: '', scBoard: 'CBSE', scColor: '#0e7c66' });
+  },
+  board: (v) => set({ scBoard: v }),
+  color: (v) => set({ scColor: v }),
+  createSchool: () => {
+    const name = s.scName.trim(), city = s.scCity.trim();
+    if (name.length < 3) return fail('Enter the school name.');
+    if (!city) return fail('Enter the city.');
+    const C = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    let code;
+    do { code = 'LB-' + Array.from({ length: 5 }, () => C[Math.floor(Math.random() * C.length)]).join(''); } while (s.schools.some((x) => x.code === code));
+    s.schools.push({ name, city, board: s.scBoard, code, color: s.scColor, logo: s.scLogo, students: [], teachers: [] });
+    set({ own: s.schools.length - 1, screen: 'scCode', imported: false });
+  },
+  importRoster: () => { own().students = own().students.concat(NEW_STUDENTS); set({ imported: true }); },
+  addTeacher: () => { own().teachers = own().teachers.concat([NEW_TEACHER]); render(); },
+  toSearch: () => set({ screen: 'jSearch' }),
+  toCode: () => set({ screen: 'jCode' }),
+  toPhone: () => set({ screen: 'jPhone', otp: '' }),
+  pickSchool: (v) => set({ sel: +v, screen: 'jCode', code: '' }),
+  checkCode: () => {
+    if (s.code.trim().toUpperCase() !== sel().code) return fail('This code does not match ' + sel().name + '.');
+    set({ screen: 'jPhone', phone: '' });
+  },
+  sendOtp: () => {
+    if (digits(s.phone).length !== 10) return fail('Enter a 10-digit mobile number.');
+    set({ screen: 'jOtp', otp: '' });
+  },
+  verifyOtp: () => {
+    if (s.otp.trim() !== '123456') return fail('Incorrect OTP. In this demo the OTP is 123456.');
+    const ph = digits(s.phone), sc = sel();
+    if (s.role === 'teacher') {
+      const t = sc.teachers.filter((x) => x.phone === ph);
+      return t.length ? set({ me: Object.assign({ kind: 'teacher' }, t[0]), screen: 'welcome' }) : set({ screen: 'nomatch' });
+    }
+    const m = sc.students.filter((x) => x.phone === ph);
+    if (!m.length) return set({ screen: 'nomatch' });
+    if (m.length > 1) return set({ matches: m, screen: 'pick' });
+    set({ me: Object.assign({ kind: 'student' }, m[0]), screen: 'confirm', corr: false });
+  },
+  pickMatch: (v) => set({ me: Object.assign({ kind: 'student' }, s.matches[+v]), screen: 'confirm', corr: false }),
+  corr: () => set({ corr: true }),
+  toHome: () => set({ screen: s.me && s.me.kind === 'teacher' ? 'tHome' : 'home' }),
+  soon: (v) => toast(v + ' comes in the full build.'),
+  play: () => toast('The video player opens here: resume, speed control, quality.'),
+  startTest: (v) => set({ test: v, qi: 0, answers: TESTS.find((t) => t.id === v).qs.map(() => null), screen: 'test' }),
+  answer: (v) => { s.answers[s.qi] = s.answers[s.qi] === +v ? null : +v; render(); },
+  prevQ: () => set({ qi: s.qi - 1 }),
+  nextQ: () => set({ qi: s.qi + 1 }),
+  submit: () => {
+    const T = TESTS.find((t) => t.id === s.test);
+    let c = 0, w = 0, k = 0;
+    const rows = T.qs.map((q, i) => {
+      const a = s.answers[i];
+      let mark = '0', col = '#6b7290';
+      if (a == null) k++;
+      else if (a === q.a) { c++; mark = '+4'; col = '#0a7a48'; }
+      else { w++; mark = '−1'; col = '#c4210d'; }
+      return { n: i + 1, q: q.text, yours: a == null ? 'Skipped' : q.opts[a], right: q.opts[q.a], mark, c: col };
+    });
+    const att = c + w;
+    set({ screen: 'result', result: { title: T.tag + ' · ' + T.title, score: c * 4 - w, max: T.qs.length * 4, acc: att ? Math.round(c / att * 100) + '%' : '—',
+      stats: [[c, 'Correct', '#e6f7ef'], [w, 'Wrong', '#fff0eb'], [k, 'Skipped', '#f1f3f9']], rows } });
+  }
+};
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-a]');
+  if (!el || !A[el.dataset.a]) return;
+  A[el.dataset.a](el.dataset.v);
+});
+app.addEventListener('input', (e) => {
+  const f = e.target.dataset && e.target.dataset.f;
+  if (!f) return;
+  s[f] = e.target.value;
+  if (e.target.dataset.live) {
+    const pos = e.target.selectionStart;
+    render();
+    const n = document.getElementById(f);
+    n.focus(); n.setSelectionRange(pos, pos);
+  }
+});
+app.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || !e.target.classList.contains('in')) return;
+  const b = app.querySelector('.btn[data-a]');
+  if (b) b.click();
+});
+
+render();
+}
+</script>
+</body>
+</html>
